@@ -78,11 +78,32 @@ public final class SalesDataGenerator {
         return written;
     }
 
+<<<<<<< HEAD
     private static String row(Random rnd, String branch, LocalDate date,
                               String receiptNo, String pay) {
         if (rnd.nextInt(10_000) == 0) {
             // roughly one invalid row in 10,000: too few fields
             return branch + "," + date + "," + receiptNo + ",SKU-0000";
+=======
+    public static void main(String[] args) throws IOException {
+        var generator = new SalesDataGenerator();
+        if (args.length >= 4) {
+            // Lab-03 form: <month> <rowsPerDay> <seed> <dataDir>
+            var month = YearMonth.parse(args[0]);
+            int rows = generator.generate(month, Integer.parseInt(args[1]),
+                    Long.parseLong(args[2]), Path.of(args[3]));
+            System.out.printf("%s: %d files, %d rows%n", month,
+                    3 * month.lengthOfMonth(), rows);
+            return;
+        }
+        Path dataDir = Path.of(args.length > 0 ? args[0] : "data");
+        for (String m : List.of("2026-08", "2026-09")) {
+            var month = YearMonth.parse(m);
+            int rows = generator.generate(month, 40,
+                    202600L + month.getMonthValue(), dataDir);
+            System.out.printf("%s: %d files, %d rows%n", month,
+                    3 * month.lengthOfMonth(), rows);
+>>>>>>> 7042bb78aebbf4aefd564ed60da4f7955ea0826e
         }
         String[] p = CATALOG[rnd.nextInt(CATALOG.length)];
         int qty = 1 + rnd.nextInt(4);
