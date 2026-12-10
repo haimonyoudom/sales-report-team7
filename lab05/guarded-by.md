@@ -17,3 +17,6 @@ Every shared changing field in Lab 05 and the synchronization mechanism (guard) 
 | `SharedTotalsReportEngine` | `invalidRows` | `ConcurrentLinkedQueue<String>` | Lock-free thread-safe queue collecting invalid-row messages from worker threads |
 | `SharedTotalsReportEngine` | `done` (local in `generate`) | `CountDownLatch` | Coordinates completion of all submitted file tasks before the main thread assembles the report |
 | `BranchLedger` | `revenue` | Lock of `this` (+ global ascending `branch()` lock order in `RevenueCorrections.move`) | `synchronized` methods guard single-ledger reads/updates; acquiring two ledger locks in ascending `branch()` order prevents deadlock |
+| `BoundedBuffer` | `items` | Lock of `this` | `ArrayDeque` is not thread-safe; `put()` and `take()` synchronize on `this` and coordinate via `wait()`/`notifyAll()` |
+| `ConditionBuffer` | `items` | `lock` (`ReentrantLock`) with `notFull`/`notEmpty` `Condition`s | All mutations and size checks on `ArrayDeque` happen inside `lock.lockInterruptibly()` / `finally { lock.unlock(); }` |
+| `ProducerConsumerReportEngine` | `buffer` (local in `generate`) | Internal monitor lock of `BoundedBuffer` | Shared between producer and consumer threads to hand off `FileChunk`s and poison pills safely |

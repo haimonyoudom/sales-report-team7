@@ -28,6 +28,14 @@
 | `lab05/deadlock.md` | Task 5 | Deadlock dump excerpt and per-thread lock/state/source-line analysis |
 | `lab05/guarded-by.md` | Task 5 | Inventory of every shared mutable field in Lab 05 and its synchronization guard |
 | `lab05/README.md` | Task 5 | Lab 05 file index, reused earlier-lab inputs, and change log |
+| `src/main/java/edu/itc/salesreport/engine/BoundedBuffer.java` | Challenge | Bounded blocking queue built with `synchronized`, `wait()`, and `notifyAll()` |
+| `src/main/java/edu/itc/salesreport/engine/ConditionBuffer.java` | Challenge | Bounded blocking queue built with `ReentrantLock` and two `Condition`s (`notFull`, `notEmpty`) |
+| `src/main/java/edu/itc/salesreport/engine/ProducerConsumerReportEngine.java` | Challenge | Producer-consumer `ReportEngine` using `BoundedBuffer` and poison pills |
+| `src/main/java/edu/itc/salesreport/engine/BufferTiming.java` | Challenge | Timing harness (1 warm-up, 5 runs, median) comparing `ArrayBlockingQueue`, `BoundedBuffer`, and `ConditionBuffer` |
+| `src/test/java/edu/itc/salesreport/engine/BoundedBufferTest.java` | Challenge | 10-run concurrent stress test for `BoundedBuffer` (4 producers, 4 consumers) |
+| `src/test/java/edu/itc/salesreport/engine/ConditionBufferTest.java` | Challenge | 10-run concurrent stress test for `ConditionBuffer` (4 producers, 4 consumers) |
+| `src/test/java/edu/itc/salesreport/engine/ProducerConsumerReportEngineTest.java` | Challenge | Verifies `ProducerConsumerReportEngine` equals `SequentialReportEngine` across 20 runs |
+| `lab05/challenge.md` | Challenge | Answers to the three synchronization questions and `BufferTiming` speed comparison |
 
 ## Earlier-Lab Inputs Reused
 
@@ -41,3 +49,4 @@
 | Date | Who | What |
 | --- | --- | --- |
 | 2026-12-10 | caro | Completed Lab 05 Task 5: reproduced deadlock with `DeadlockDemo broken` and `jcmd`, documented dump in `deadlock.md`, fixed `RevenueCorrections.move` with global `branch()` lock order, added `RevenueCorrectionsTest`, documented all guards in `guarded-by.md`, and updated `lab05/README.md`. |
+| 2026-12-10 | team7 | Completed Lab 05 Challenge: implemented `BoundedBuffer` (`wait`/`notifyAll`), `ConditionBuffer` (`ReentrantLock` + two `Condition`s), `ProducerConsumerReportEngine` using `BoundedBuffer` with poison pills, added stress/equivalence tests and `BufferTiming`, wrote `lab05/challenge.md`, and updated `lab05/guarded-by.md` and `lab05/README.md`. |
