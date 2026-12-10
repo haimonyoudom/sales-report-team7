@@ -1,0 +1,143 @@
+23096:
+2026-12-10 14:38:37
+Full thread dump OpenJDK 64-Bit Server VM (25.0.2+10-69 mixed mode, sharing):
+
+Threads class SMR info:
+_java_thread_list=0x000001f7af9e5d30, length=13, elements={
+0x000001f78bc492d0, 0x000001f7ae786830, 0x000001f7ae786ff0, 0x000001f7ae789370,
+0x000001f7ae789b30, 0x000001f7ae78bd60, 0x000001f7ae78e5b0, 0x000001f7ae793ec0,
+0x000001f7af7a3130, 0x000001f7af857a00, 0x000001f7af865ef0, 0x000001f7af9e66f0,
+0x000001f7af9e6eb0
+}
+
+"main" #3 [10076] prio=5 os_prio=0 cpu=31.25ms elapsed=62.01s tid=0x000001f78bc492d0 nid=10076 in Object.wait()  [0x00000013aeaff000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.2/Native Method)
+	- waiting on <0x0000000715748a50> (a java.lang.Thread)
+	at java.lang.Object.wait(java.base@25.0.2/Object.java:389)
+	at java.lang.Thread.join(java.base@25.0.2/Thread.java:1887)
+	- locked <0x0000000715748a50> (a java.lang.Thread)
+	at java.lang.Thread.join(java.base@25.0.2/Thread.java:1963)
+	at edu.itc.salesreport.engine.DeadlockDemo.main(DeadlockDemo.java:44)
+
+"Reference Handler" #16 [21964] daemon prio=10 os_prio=2 cpu=0.00ms elapsed=62.00s tid=0x000001f7ae786830 nid=21964 waiting on condition  [0x00000013af2ff000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@25.0.2/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@25.0.2/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@25.0.2/Reference.java:208)
+
+"Finalizer" #17 [472] daemon prio=8 os_prio=1 cpu=0.00ms elapsed=62.00s tid=0x000001f7ae786ff0 nid=472 in Object.wait()  [0x00000013af3ff000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.2/Native Method)
+	- waiting on <0x00000007158022e8> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.2/Object.java:389)
+	at java.lang.Object.wait(java.base@25.0.2/Object.java:351)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.2/ReferenceQueue.java:137)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.2/ReferenceQueue.java:215)
+	- locked <0x00000007158022e8> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@25.0.2/Finalizer.java:165)
+
+"Signal Dispatcher" #18 [21708] daemon prio=9 os_prio=2 cpu=0.00ms elapsed=62.00s tid=0x000001f7ae789370 nid=21708 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Attach Listener" #19 [25320] daemon prio=5 os_prio=2 cpu=0.00ms elapsed=62.00s tid=0x000001f7ae789b30 nid=25320 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #20 [24732] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=62.00s tid=0x000001f7ae78bd60 nid=24732 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #21 [26520] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=62.00s tid=0x000001f7ae78e5b0 nid=26520 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #22 [20844] daemon prio=9 os_prio=2 cpu=0.00ms elapsed=62.00s tid=0x000001f7ae793ec0 nid=20844 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #32 [6148] daemon prio=9 os_prio=2 cpu=0.00ms elapsed=62.00s tid=0x000001f7af7a3130 nid=6148 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Notification Thread" #37 [4080] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=61.99s tid=0x000001f7af857a00 nid=4080 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #38 [1212] daemon prio=8 os_prio=1 cpu=0.00ms elapsed=61.99s tid=0x000001f7af865ef0 nid=1212 in Object.wait()  [0x00000013afbff000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.2/Native Method)
+	- waiting on <0x0000000715819c60> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.2/Object.java:389)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.2/ReferenceQueue.java:123)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.2/ReferenceQueue.java:201)
+	- locked <0x0000000715819c60> (a java.lang.ref.ReferenceQueue$Lock)
+	at jdk.internal.ref.CleanerImpl.run(java.base@25.0.2/CleanerImpl.java:146)
+	at java.lang.Thread.runWith(java.base@25.0.2/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.2/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.2/InnocuousThread.java:148)
+
+"clerk-PNH-to-REP" #39 [24900] prio=5 os_prio=0 cpu=0.00ms elapsed=61.97s tid=0x000001f7af9e66f0 nid=24900 waiting for monitor entry  [0x00000013afeff000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at edu.itc.salesreport.engine.RevenueCorrections.moveBroken(RevenueCorrections.java:14)
+	- waiting to lock <0x00000007157488b0> (a edu.itc.salesreport.engine.BranchLedger)
+	- locked <0x00000007158215d8> (a edu.itc.salesreport.engine.BranchLedger)
+	at edu.itc.salesreport.engine.DeadlockDemo.lambda$main$0(DeadlockDemo.java:19)
+	at edu.itc.salesreport.engine.DeadlockDemo$$Lambda/0x000000008a040428.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.2/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.2/Thread.java:1474)
+
+"clerk-REP-to-PNH" #40 [24884] prio=5 os_prio=0 cpu=0.00ms elapsed=61.97s tid=0x000001f7af9e6eb0 nid=24884 waiting for monitor entry  [0x00000013affff000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at edu.itc.salesreport.engine.RevenueCorrections.moveBroken(RevenueCorrections.java:14)
+	- waiting to lock <0x00000007158215d8> (a edu.itc.salesreport.engine.BranchLedger)
+	- locked <0x00000007157488b0> (a edu.itc.salesreport.engine.BranchLedger)
+	at edu.itc.salesreport.engine.DeadlockDemo.lambda$main$1(DeadlockDemo.java:29)
+	at edu.itc.salesreport.engine.DeadlockDemo$$Lambda/0x000000008a041800.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.2/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.2/Thread.java:1474)
+
+"VM Thread" os_prio=2 cpu=0.00ms elapsed=62.00s tid=0x000001f7ae768770 nid=16612 runnable  
+
+"VM Periodic Task Thread" os_prio=2 cpu=0.00ms elapsed=62.00s tid=0x000001f7ae630480 nid=20704 waiting on condition  
+
+"G1 Refine#0" os_prio=2 cpu=0.00ms elapsed=62.01s tid=0x000001f7ae61e3a0 nid=13112 runnable  
+
+"G1 Service" os_prio=2 cpu=0.00ms elapsed=62.01s tid=0x000001f7ae61efb0 nid=25484 runnable  
+
+"G1 Conc#0" os_prio=2 cpu=0.00ms elapsed=62.01s tid=0x000001f78e24e1e0 nid=17556 runnable  
+
+"G1 Main Marker" os_prio=2 cpu=0.00ms elapsed=62.01s tid=0x000001f78e24cea0 nid=23028 runnable  
+
+"GC Thread#0" os_prio=2 cpu=0.00ms elapsed=62.01s tid=0x000001f78e231fa0 nid=14192 runnable  
+
+JNI global refs: 16, weak refs: 0
+
+
+Found one Java-level deadlock:
+=============================
+"clerk-PNH-to-REP":
+  waiting to lock monitor 0x000001f7ae78dfa0 (object 0x00000007157488b0, a edu.itc.salesreport.engine.BranchLedger),
+  which is held by "clerk-REP-to-PNH"
+
+"clerk-REP-to-PNH":
+  waiting to lock monitor 0x000001f7ae78d6b0 (object 0x00000007158215d8, a edu.itc.salesreport.engine.BranchLedger),
+  which is held by "clerk-PNH-to-REP"
+
+Java stack information for the threads listed above:
+===================================================
+"clerk-PNH-to-REP":
+	at edu.itc.salesreport.engine.RevenueCorrections.moveBroken(RevenueCorrections.java:14)
+	- waiting to lock <0x00000007157488b0> (a edu.itc.salesreport.engine.BranchLedger)
+	- locked <0x00000007158215d8> (a edu.itc.salesreport.engine.BranchLedger)
+	at edu.itc.salesreport.engine.DeadlockDemo.lambda$main$0(DeadlockDemo.java:19)
+	at edu.itc.salesreport.engine.DeadlockDemo$$Lambda/0x000000008a040428.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.2/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.2/Thread.java:1474)
+"clerk-REP-to-PNH":
+	at edu.itc.salesreport.engine.RevenueCorrections.moveBroken(RevenueCorrections.java:14)
+	- waiting to lock <0x00000007158215d8> (a edu.itc.salesreport.engine.BranchLedger)
+	- locked <0x00000007157488b0> (a edu.itc.salesreport.engine.BranchLedger)
+	at edu.itc.salesreport.engine.DeadlockDemo.lambda$main$1(DeadlockDemo.java:29)
+	at edu.itc.salesreport.engine.DeadlockDemo$$Lambda/0x000000008a041800.run(Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.2/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.2/Thread.java:1474)
+
+Found 1 deadlock.
+
