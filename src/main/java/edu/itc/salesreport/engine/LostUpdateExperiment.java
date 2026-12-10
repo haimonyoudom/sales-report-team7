@@ -62,6 +62,7 @@ public final class LostUpdateExperiment {
     static RunningTotals create(String impl) {
         if (impl.equals("unsafe")) return new UnsafeRunningTotals();
         if (impl.equals("sync")) return new SynchronizedRunningTotals();
+        if (impl.equals("atomic")) return new AtomicRunningTotals();
         throw new IllegalArgumentException("unknown: " + impl);
     }
 

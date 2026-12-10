@@ -20,17 +20,22 @@ class RunningTotalsTest {
 
     @Test
     void synchronizedTotalsAreAlwaysRight() throws Exception {
-        checkFiftyRuns();
+        checkFiftyRuns("sync");
     }
 
-    private void checkFiftyRuns() throws Exception {
+    @Test
+    void atomicTotalsAreAlwaysRight() throws Exception {
+        checkFiftyRuns("atomic");
+    }
+
+    private void checkFiftyRuns(String impl) throws Exception {
         int wrong = 0;
         for (int run = 0; run < 50; run++) {
-            RunningTotals totals = LostUpdateExperiment.create("sync");
+            RunningTotals totals = LostUpdateExperiment.create(impl);
             assertTrue(LostUpdateExperiment.runOnce(totals, files, 8),
                     "run " + run + " did not finish");
             if (!LostUpdateExperiment.sameTotals(expected, totals)) wrong++;
         }
-        assertEquals(0, wrong, "sync: wrong runs out of 50");
+        assertEquals(0, wrong, impl + ": wrong runs out of 50");
     }
 }
