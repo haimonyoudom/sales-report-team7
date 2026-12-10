@@ -19,10 +19,13 @@ public final class RevenueCorrections {
 
     /** FIXED: always lock the branch with the smaller code first. */
     public static void move(BranchLedger from, BranchLedger to, BigDecimal amount) {
-        // TODO: choose "first" and "second" so that first.branch() is
-        // alphabetically smaller than second.branch()
-        // (use compareTo), then lock first, then second.
-        // The two add(...) calls stay the same.
-        moveBroken(from, to, amount); // replace this line
+        BranchLedger first = from.branch().compareTo(to.branch()) <= 0 ? from : to;
+        BranchLedger second = first == from ? to : from;
+        synchronized (first) {
+            synchronized (second) {
+                from.add(amount.negate());
+                to.add(amount);
+            }
+        }
     }
 }
