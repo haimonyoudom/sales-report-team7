@@ -1,0 +1,620 @@
+3912:
+2026-12-24 08:26:32
+Full thread dump Java HotSpot(TM) 64-Bit Server VM (25.0.4.1+1-LTS-5 mixed mode, sharing):
+
+Threads class SMR info:
+_java_thread_list=0x00000211dd891230, length=28, elements={
+0x00000211b8b25250, 0x00000211d7fc1e10, 0x00000211d7fc2720, 0x00000211d7fc5d40,
+0x00000211d7fc8220, 0x00000211d7fc89e0, 0x00000211d7fd21c0, 0x00000211d8004e40,
+0x00000211d88a00d0, 0x00000211d8950450, 0x00000211d8955860, 0x00000211dd3da1a0,
+0x00000211dd400f60, 0x00000211dd401720, 0x00000211dd04ece0, 0x00000211dd04f4a0,
+0x00000211dd3af530, 0x00000211dd3b2430, 0x00000211dd3b3340, 0x00000211dd3b8690,
+0x00000211dd3b8e60, 0x00000211dd3b57b0, 0x00000211dd3b9e00, 0x00000211dd3ba5d0,
+0x00000211dd3b76f0, 0x00000211dd3bb570, 0x00000211dd0f9730, 0x00000211dd0f8790
+}
+
+"main" #3 [2756] prio=5 os_prio=0 cpu=3984.38ms elapsed=6.98s tid=0x00000211b8b25250 nid=2756 waiting on condition  [0x0000001447fff000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@25.0.4.1/Native Method)
+	- parking to wait for  <0x0000000751c00000> (a java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture)
+	at java.util.concurrent.locks.LockSupport.park(java.base@25.0.4.1/LockSupport.java:223)
+	at java.util.concurrent.FutureTask.awaitDone(java.base@25.0.4.1/FutureTask.java:511)
+	at java.util.concurrent.FutureTask.get(java.base@25.0.4.1/FutureTask.java:192)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.generate(ExecutorReportEngine.java:43)
+	at edu.itc.salesreport.engine.ObserveRun.main(ObserveRun.java:43)
+
+"Reference Handler" #15 [16952] daemon prio=10 os_prio=2 cpu=15.62ms elapsed=6.96s tid=0x00000211d7fc1e10 nid=16952 waiting on condition  [0x00000014487ff000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@25.0.4.1/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@25.0.4.1/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@25.0.4.1/Reference.java:208)
+
+"Finalizer" #16 [24524] daemon prio=8 os_prio=1 cpu=0.00ms elapsed=6.96s tid=0x00000211d7fc2720 nid=24524 in Object.wait()  [0x00000014488fe000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.4.1/Native Method)
+	- waiting on <0x000000070d200078> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.4.1/Object.java:389)
+	at java.lang.Object.wait(java.base@25.0.4.1/Object.java:351)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.4.1/ReferenceQueue.java:137)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.4.1/ReferenceQueue.java:215)
+	- locked <0x000000070d200078> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@25.0.4.1/Finalizer.java:165)
+
+"Signal Dispatcher" #17 [26068] daemon prio=9 os_prio=2 cpu=0.00ms elapsed=6.96s tid=0x00000211d7fc5d40 nid=26068 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Attach Listener" #18 [24688] daemon prio=5 os_prio=2 cpu=0.00ms elapsed=6.96s tid=0x00000211d7fc8220 nid=24688 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Service Thread" #19 [13120] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=6.96s tid=0x00000211d7fc89e0 nid=13120 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Monitor Deflation Thread" #20 [22700] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=6.96s tid=0x00000211d7fd21c0 nid=22700 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #21 [8124] daemon prio=9 os_prio=2 cpu=359.38ms elapsed=6.96s tid=0x00000211d8004e40 nid=8124 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"C1 CompilerThread0" #29 [11184] daemon prio=9 os_prio=2 cpu=171.88ms elapsed=6.96s tid=0x00000211d88a00d0 nid=11184 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+"Notification Thread" #33 [9376] daemon prio=9 os_prio=0 cpu=0.00ms elapsed=6.96s tid=0x00000211d8950450 nid=9376 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Common-Cleaner" #34 [17824] daemon prio=8 os_prio=1 cpu=0.00ms elapsed=6.96s tid=0x00000211d8955860 nid=17824 in Object.wait()  [0x00000014490ff000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@25.0.4.1/Native Method)
+	- waiting on <0x000000070d30eb40> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@25.0.4.1/Object.java:389)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@25.0.4.1/ReferenceQueue.java:123)
+	at java.lang.ref.ReferenceQueue.remove(java.base@25.0.4.1/ReferenceQueue.java:201)
+	- locked <0x000000070d30eb40> (a java.lang.ref.ReferenceQueue$Lock)
+	at jdk.internal.ref.CleanerImpl.run(java.base@25.0.4.1/CleanerImpl.java:146)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.4.1/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.4.1/InnocuousThread.java:148)
+
+"VirtualThread-unblocker" #35 [21984] daemon prio=5 os_prio=0 cpu=0.00ms elapsed=6.91s tid=0x00000211dd3da1a0 nid=21984 runnable  [0x00000014494ff000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.VirtualThread.takeVirtualThreadListToUnblock(java.base@25.0.4.1/Native Method)
+	at java.lang.VirtualThread.unblockVirtualThreads(java.base@25.0.4.1/VirtualThread.java:1516)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018038.run(java.base@25.0.4.1/Unknown Source)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.Thread.run(java.base@25.0.4.1/Thread.java:1474)
+	at jdk.internal.misc.InnocuousThread.run(java.base@25.0.4.1/InnocuousThread.java:148)
+
+"ForkJoinPool-1-worker-1" #37 [15272] daemon prio=5 os_prio=0 cpu=3531.25ms elapsed=6.91s tid=0x00000211dd400f60  [0x00000014495fe000]
+   Carrying virtual thread #1982
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1982
+	at java.io.BufferedReader.readLine(java.base@25.0.4.1/BufferedReader.java:366)
+	- locked <0x0000000749489780> (a java.io.InputStreamReader)
+	at java.io.BufferedReader.readLine(java.base@25.0.4.1/BufferedReader.java:400)
+	at java.nio.file.Files.readAllLines(java.base@25.0.4.1/Files.java:3088)
+	at java.nio.file.Files.readAllLines(java.base@25.0.4.1/Files.java:3122)
+	at edu.itc.salesreport.engine.DataFiles.dataRows(DataFiles.java:32)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-2" #39 [16240] daemon prio=5 os_prio=0 cpu=3312.50ms elapsed=6.91s tid=0x00000211dd401720  [0x00000014496fe000]
+   Carrying virtual thread #1976
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1976
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3441)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3419)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3294)
+	at edu.itc.salesreport.ingest.CsvTransactionParser.parse(CsvTransactionParser.java:12)
+	at edu.itc.salesreport.engine.BranchTotals.fromRows(BranchTotals.java:41)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-3" #50 [15444] daemon prio=5 os_prio=0 cpu=3218.75ms elapsed=6.91s tid=0x00000211dd04ece0  [0x00000014497fe000]
+   Carrying virtual thread #1981
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1981
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3441)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3419)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3294)
+	at edu.itc.salesreport.ingest.CsvTransactionParser.parse(CsvTransactionParser.java:12)
+	at edu.itc.salesreport.engine.BranchTotals.fromRows(BranchTotals.java:41)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-4" #53 [17296] daemon prio=5 os_prio=0 cpu=3421.88ms elapsed=6.91s tid=0x00000211dd04f4a0  [0x00000014498fe000]
+   Carrying virtual thread #1977
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1977
+	at java.lang.StringLatin1.newString(java.base@25.0.4.1/StringLatin1.java:760)
+	at java.lang.String.substring(java.base@25.0.4.1/String.java:2904)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3436)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3419)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3294)
+	at edu.itc.salesreport.ingest.CsvTransactionParser.parse(CsvTransactionParser.java:12)
+	at edu.itc.salesreport.engine.BranchTotals.fromRows(BranchTotals.java:41)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-5" #70 [2988] daemon prio=5 os_prio=0 cpu=3421.88ms elapsed=6.91s tid=0x00000211dd3af530  [0x00000014499fd000]
+   Carrying virtual thread #1975
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1975
+	at java.util.HashMap.putVal(java.base@25.0.4.1/HashMap.java:647)
+	at java.util.HashMap.put(java.base@25.0.4.1/HashMap.java:619)
+	at java.util.HashSet.add(java.base@25.0.4.1/HashSet.java:230)
+	at edu.itc.salesreport.engine.BranchTotals.add(BranchTotals.java:55)
+	at edu.itc.salesreport.engine.BranchTotals.fromRows(BranchTotals.java:41)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-6" #71 [29620] daemon prio=5 os_prio=0 cpu=3312.50ms elapsed=6.91s tid=0x00000211dd3b2430  [0x0000001449afe000]
+   Carrying virtual thread #1978
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1978
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3441)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3419)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3294)
+	at edu.itc.salesreport.ingest.CsvTransactionParser.parse(CsvTransactionParser.java:12)
+	at edu.itc.salesreport.engine.BranchTotals.fromRows(BranchTotals.java:41)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-7" #72 [24384] daemon prio=5 os_prio=0 cpu=3156.25ms elapsed=6.91s tid=0x00000211dd3b3340  [0x0000001449bfd000]
+   Carrying virtual thread #1972
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1972
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3441)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3419)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3294)
+	at edu.itc.salesreport.ingest.CsvTransactionParser.parse(CsvTransactionParser.java:12)
+	at edu.itc.salesreport.engine.BranchTotals.fromRows(BranchTotals.java:41)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-8" #73 [14748] daemon prio=5 os_prio=0 cpu=3375.00ms elapsed=6.91s tid=0x00000211dd3b8690  [0x0000001449cfe000]
+   Carrying virtual thread #1960
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1960
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3441)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3419)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3294)
+	at edu.itc.salesreport.ingest.CsvTransactionParser.parse(CsvTransactionParser.java:12)
+	at edu.itc.salesreport.engine.BranchTotals.fromRows(BranchTotals.java:41)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-9" #74 [7240] daemon prio=5 os_prio=0 cpu=3421.88ms elapsed=6.91s tid=0x00000211dd3b8e60  [0x0000001449dfd000]
+   Carrying virtual thread #1979
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1979
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3441)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3419)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3294)
+	at edu.itc.salesreport.ingest.CsvTransactionParser.parse(CsvTransactionParser.java:12)
+	at edu.itc.salesreport.engine.BranchTotals.fromRows(BranchTotals.java:41)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-10" #75 [29464] daemon prio=5 os_prio=0 cpu=3187.50ms elapsed=6.91s tid=0x00000211dd3b57b0  [0x0000001449efe000]
+   Carrying virtual thread #1957
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1957
+	at java.util.HashMap.merge(java.base@25.0.4.1/HashMap.java:1392)
+	at edu.itc.salesreport.engine.BranchTotals.add(BranchTotals.java:58)
+	at edu.itc.salesreport.engine.BranchTotals.fromRows(BranchTotals.java:41)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-11" #76 [2816] daemon prio=5 os_prio=0 cpu=3281.25ms elapsed=6.91s tid=0x00000211dd3b9e00  [0x0000001449ffe000]
+   Carrying virtual thread #1985
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1985
+	at sun.nio.ch.FileDispatcherImpl.read0(java.base@25.0.4.1/Native Method)
+	at sun.nio.ch.FileDispatcherImpl.read(java.base@25.0.4.1/FileDispatcherImpl.java:60)
+	at sun.nio.ch.IOUtil.readIntoNativeBuffer(java.base@25.0.4.1/IOUtil.java:341)
+	at sun.nio.ch.IOUtil.read(java.base@25.0.4.1/IOUtil.java:307)
+	at sun.nio.ch.IOUtil.read(java.base@25.0.4.1/IOUtil.java:284)
+	at sun.nio.ch.FileChannelImpl.implRead(java.base@25.0.4.1/FileChannelImpl.java:251)
+	- locked <0x00000007e7600338> (a java.lang.Object)
+	at sun.nio.ch.FileChannelImpl.read(java.base@25.0.4.1/FileChannelImpl.java:231)
+	at sun.nio.ch.ChannelInputStream.read(java.base@25.0.4.1/ChannelInputStream.java:90)
+	at sun.nio.ch.ChannelInputStream.read(java.base@25.0.4.1/ChannelInputStream.java:119)
+	- locked <0x00000007e7600388> (a sun.nio.ch.ChannelInputStream)
+	at sun.nio.cs.StreamDecoder.readBytes(java.base@25.0.4.1/StreamDecoder.java:279)
+	at sun.nio.cs.StreamDecoder.implRead(java.base@25.0.4.1/StreamDecoder.java:322)
+	at sun.nio.cs.StreamDecoder.read(java.base@25.0.4.1/StreamDecoder.java:186)
+	- locked <0x00000007e7600028> (a java.io.InputStreamReader)
+	at java.io.InputStreamReader.read(java.base@25.0.4.1/InputStreamReader.java:183)
+	at java.io.BufferedReader.fill(java.base@25.0.4.1/BufferedReader.java:166)
+	at java.io.BufferedReader.readLine(java.base@25.0.4.1/BufferedReader.java:333)
+	- locked <0x00000007e7600028> (a java.io.InputStreamReader)
+	at java.io.BufferedReader.readLine(java.base@25.0.4.1/BufferedReader.java:400)
+	at java.nio.file.Files.readAllLines(java.base@25.0.4.1/Files.java:3088)
+	at java.nio.file.Files.readAllLines(java.base@25.0.4.1/Files.java:3122)
+	at edu.itc.salesreport.engine.DataFiles.dataRows(DataFiles.java:32)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-12" #77 [24264] daemon prio=5 os_prio=0 cpu=3468.75ms elapsed=6.91s tid=0x00000211dd3ba5d0  [0x000000144a0fe000]
+   Carrying virtual thread #1974
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1974
+	at java.math.BigDecimal.<init>(java.base@25.0.4.1/BigDecimal.java:584)
+	at java.math.BigDecimal.<init>(java.base@25.0.4.1/BigDecimal.java:517)
+	at java.math.BigDecimal.<init>(java.base@25.0.4.1/BigDecimal.java:923)
+	at edu.itc.salesreport.ingest.CsvTransactionParser.parse(CsvTransactionParser.java:18)
+	at edu.itc.salesreport.engine.BranchTotals.fromRows(BranchTotals.java:41)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-13" #78 [29648] daemon prio=5 os_prio=0 cpu=3468.75ms elapsed=6.91s tid=0x00000211dd3b76f0  [0x000000144a1fe000]
+   Carrying virtual thread #1973
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1973
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3441)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3419)
+	at java.lang.String.split(java.base@25.0.4.1/String.java:3294)
+	at edu.itc.salesreport.ingest.CsvTransactionParser.parse(CsvTransactionParser.java:12)
+	at edu.itc.salesreport.engine.BranchTotals.fromRows(BranchTotals.java:41)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-14" #79 [20268] daemon prio=5 os_prio=0 cpu=3265.62ms elapsed=6.91s tid=0x00000211dd3bb570  [0x000000144a2fe000]
+   Carrying virtual thread #1983
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1983
+	at java.io.BufferedReader.readLine(java.base@25.0.4.1/BufferedReader.java:400)
+	at java.nio.file.Files.readAllLines(java.base@25.0.4.1/Files.java:3088)
+	at java.nio.file.Files.readAllLines(java.base@25.0.4.1/Files.java:3122)
+	at edu.itc.salesreport.engine.DataFiles.dataRows(DataFiles.java:32)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-15" #80 [25504] daemon prio=5 os_prio=0 cpu=3421.88ms elapsed=6.91s tid=0x00000211dd0f9730  [0x000000144a3fd000]
+   Carrying virtual thread #1984
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1984
+	at java.io.BufferedReader.readLine(java.base@25.0.4.1/BufferedReader.java:400)
+	at java.nio.file.Files.readAllLines(java.base@25.0.4.1/Files.java:3088)
+	at java.nio.file.Files.readAllLines(java.base@25.0.4.1/Files.java:3122)
+	at edu.itc.salesreport.engine.DataFiles.dataRows(DataFiles.java:32)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"ForkJoinPool-1-worker-16" #81 [28800] daemon prio=5 os_prio=0 cpu=3484.38ms elapsed=6.91s tid=0x00000211dd0f8790  [0x000000144a4fd000]
+   Carrying virtual thread #1980
+	at jdk.internal.vm.Continuation.run(java.base@25.0.4.1/Continuation.java:251)
+	at java.lang.VirtualThread.runContinuation(java.base@25.0.4.1/VirtualThread.java:297)
+	at java.lang.VirtualThread$$Lambda/0x0000000099018708.run(java.base@25.0.4.1/Unknown Source)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1753)
+	at java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute(java.base@25.0.4.1/ForkJoinTask.java:1745)
+	at java.util.concurrent.ForkJoinTask$InterruptibleTask.exec(java.base@25.0.4.1/ForkJoinTask.java:1662)
+	at java.util.concurrent.ForkJoinTask.doExec(java.base@25.0.4.1/ForkJoinTask.java:511)
+	at java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(java.base@25.0.4.1/ForkJoinPool.java:1450)
+	at java.util.concurrent.ForkJoinPool.runWorker(java.base@25.0.4.1/ForkJoinPool.java:2019)
+	at java.util.concurrent.ForkJoinWorkerThread.run(java.base@25.0.4.1/ForkJoinWorkerThread.java:187)
+   Mounted virtual thread #1980
+	at java.util.HashMap.hash(java.base@25.0.4.1/HashMap.java:338)
+	at java.util.HashMap.put(java.base@25.0.4.1/HashMap.java:619)
+	at java.time.format.DateTimeParseContext.setParsedField(java.base@25.0.4.1/DateTimeParseContext.java:365)
+	at java.time.format.DateTimeFormatterBuilder$NumberPrinterParser.setValue(java.base@25.0.4.1/DateTimeFormatterBuilder.java:3099)
+	at java.time.format.DateTimeFormatterBuilder$NumberPrinterParser.parse(java.base@25.0.4.1/DateTimeFormatterBuilder.java:3086)
+	at java.time.format.DateTimeFormatterBuilder$CompositePrinterParser.parse(java.base@25.0.4.1/DateTimeFormatterBuilder.java:2567)
+	at java.time.format.DateTimeFormatter.parseUnresolved0(java.base@25.0.4.1/DateTimeFormatter.java:2169)
+	at java.time.format.DateTimeFormatter.parseResolved0(java.base@25.0.4.1/DateTimeFormatter.java:2098)
+	at java.time.format.DateTimeFormatter.parse(java.base@25.0.4.1/DateTimeFormatter.java:2010)
+	at java.time.LocalDate.parse(java.base@25.0.4.1/LocalDate.java:437)
+	at java.time.LocalDate.parse(java.base@25.0.4.1/LocalDate.java:422)
+	at edu.itc.salesreport.ingest.CsvTransactionParser.parse(CsvTransactionParser.java:23)
+	at edu.itc.salesreport.engine.BranchTotals.fromRows(BranchTotals.java:41)
+	at edu.itc.salesreport.engine.DataFiles.totalsOf(DataFiles.java:41)
+	at edu.itc.salesreport.engine.ExecutorReportEngine.lambda$0(ExecutorReportEngine.java:35)
+	at edu.itc.salesreport.engine.ExecutorReportEngine$$Lambda/0x0000000099043ab0.call(Unknown Source)
+	at java.util.concurrent.FutureTask.run(java.base@25.0.4.1/FutureTask.java:328)
+	at java.util.concurrent.ThreadPerTaskExecutor$ThreadBoundFuture.run(java.base@25.0.4.1/ThreadPerTaskExecutor.java:323)
+	at java.lang.Thread.runWith(java.base@25.0.4.1/Thread.java:1487)
+	at java.lang.VirtualThread.run(java.base@25.0.4.1/VirtualThread.java:460)
+	at java.lang.VirtualThread$VThreadContinuation$1.run(java.base@25.0.4.1/VirtualThread.java:252)
+	at jdk.internal.vm.Continuation.enter0(java.base@25.0.4.1/Continuation.java:325)
+	at jdk.internal.vm.Continuation.enter(java.base@25.0.4.1/Continuation.java:316)
+
+"G1 Conc#2" os_prio=2 cpu=15.62ms elapsed=2.49s tid=0x00000211ddd2ed70 nid=15876 runnable  
+
+"G1 Conc#1" os_prio=2 cpu=62.50ms elapsed=2.49s tid=0x00000211ddd2e4d0 nid=27696 runnable  
+
+"GC Thread#12" os_prio=2 cpu=1156.25ms elapsed=6.51s tid=0x00000211ddd2f610 nid=27500 runnable  
+
+"GC Thread#11" os_prio=2 cpu=1125.00ms elapsed=6.51s tid=0x00000211ddd2dc30 nid=23292 runnable  
+
+"GC Thread#10" os_prio=2 cpu=1203.12ms elapsed=6.66s tid=0x00000211def20610 nid=11156 runnable  
+
+"GC Thread#9" os_prio=2 cpu=1218.75ms elapsed=6.66s tid=0x00000211ddc478c0 nid=24828 runnable  
+
+"GC Thread#8" os_prio=2 cpu=1234.38ms elapsed=6.66s tid=0x00000211ddc47490 nid=28700 runnable  
+
+"GC Thread#7" os_prio=2 cpu=1218.75ms elapsed=6.66s tid=0x00000211ddf64170 nid=3388 runnable  
+
+"GC Thread#6" os_prio=2 cpu=1203.12ms elapsed=6.66s tid=0x00000211ddda8020 nid=5952 runnable  
+
+"GC Thread#5" os_prio=2 cpu=1234.38ms elapsed=6.66s tid=0x00000211de891380 nid=25416 runnable  
+
+"GC Thread#4" os_prio=2 cpu=1187.50ms elapsed=6.87s tid=0x00000211dd5fd3d0 nid=2976 runnable  
+
+"GC Thread#3" os_prio=2 cpu=1218.75ms elapsed=6.87s tid=0x00000211dd5fcfa0 nid=8360 runnable  
+
+"GC Thread#2" os_prio=2 cpu=1218.75ms elapsed=6.87s tid=0x00000211dd5fcb70 nid=10772 runnable  
+
+"GC Thread#1" os_prio=2 cpu=1187.50ms elapsed=6.87s tid=0x00000211dd5fc740 nid=21468 runnable  
+
+"VM Thread" os_prio=2 cpu=15.62ms elapsed=6.97s tid=0x00000211d7fab300 nid=29640 runnable  
+
+"VM Periodic Task Thread" os_prio=2 cpu=0.00ms elapsed=6.98s tid=0x00000211d7f9d730 nid=440 waiting on condition  
+
+"G1 Service" os_prio=2 cpu=171.88ms elapsed=6.98s tid=0x00000211d7e6a4f0 nid=2344 runnable  
+
+"G1 Refine#0" os_prio=2 cpu=46.88ms elapsed=6.98s tid=0x00000211d7e6a030 nid=10676 runnable  
+
+"G1 Conc#0" os_prio=2 cpu=125.00ms elapsed=6.98s tid=0x00000211b8bacfb0 nid=7420 runnable  
+
+"G1 Main Marker" os_prio=2 cpu=15.62ms elapsed=6.98s tid=0x00000211b8baaf10 nid=29408 runnable  
+
+"GC Thread#0" os_prio=2 cpu=1203.12ms elapsed=6.98s tid=0x00000211b8b91010 nid=9896 runnable  
+
+JNI global refs: 16, weak refs: 0
+
