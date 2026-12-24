@@ -1,0 +1,12 @@
+Set 1
+pool-4    pages=900 median= 5959 ms    151 pages/s  latency p50=2786 p95=6134 ms  cpu= 0.5 %
+pool-16   pages=900 median= 1214 ms    741 pages/s  latency p50= 615 p95=1153 ms  cpu= 2.6 %
+pool-64   pages=900 median=  319 ms   2821 pages/s  latency p50= 167 p95= 302 ms  cpu=13.7 %
+pool-256  pages=900 median=  111 ms   8108 pages/s  latency p50=  56 p95= 103 ms  cpu=55.3 %
+virtual   pages=900 median=   75 ms  12000 pages/s  latency p50=  42 p95=  72 ms  cpu=57.9 %
+Set 2
+pool-4    pages=900 median= 4796 ms    188 pages/s  latency p50=2410 p95=4563 ms  cpu= 0.6 %
+pool-16   pages=900 median= 1220 ms    738 pages/s  latency p50= 617 p95=1156 ms  cpu= 3.3 %
+pool-64   pages=900 median=  320 ms   2813 pages/s  latency p50= 168 p95= 307 ms  cpu=12.8 %
+pool-256  pages=900 median=  107 ms   8411 pages/s  latency p50=  57 p95= 105 ms  cpu=61.5 %
+virtual   pages=900 median=   73 ms  12329 pages/s  latency p50=  41 p95=  70 ms  cpu=57.5 %
